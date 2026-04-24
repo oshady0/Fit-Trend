@@ -1,0 +1,17 @@
+[02-Jun-2025 10:02:34 Europe/Berlin] send_receipt.php accessed
+[02-Jun-2025 10:14:12 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "PHPMailer" not found in C:\xampp\htdocs\Archive\Backend\send_receipt.php:152
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\Archive\Backend\send_receipt.php on line 152
+[02-Jun-2025 10:19:57 Europe/Berlin] PHP Fatal error:  Cannot declare class PHPMailer\PHPMailer\PHPMailer, because the name is already in use in C:\xampp\htdocs\Archive\Backend\PHPMailer\src\PHPMailer.php on line 32
+[02-Jun-2025 10:21:01 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "PHPMailer" not found in C:\xampp\htdocs\Archive\Backend\send_receipt.php:153
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\Archive\Backend\send_receipt.php on line 153
+[02-Jun-2025 10:47:17 Europe/Berlin] PHP Warning:  require(C:\xampp\htdocs\Archive\Backend\vendor\autoload.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\Archive\Backend\send_receipt.php on line 9
+[02-Jun-2025 10:47:17 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\Archive\Backend\vendor\autoload.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\Archive\Backend\send_receipt.php:9
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\Archive\Backend\send_receipt.php on line 9
+[03-Jun-2025 07:15:38 Europe/Berlin] Error in send_receipt.php: SMTP Error: Could not connect to SMTP host. Connection failed. stream_socket_enable_crypto(): SSL: The operation completed successfully
+[03-Jun-2025 07:16:07 Europe/Berlin] Error in send_receipt.php: SMTP Error: Could not authenticate.

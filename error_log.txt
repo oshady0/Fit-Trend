@@ -1,0 +1,26 @@
+[02-Jun-2025 09:51:22 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'price' in 'field list' in C:\xampp\htdocs\Archive\Backend\send_receipt.php:70
+Stack trace:
+#0 C:\xampp\htdocs\Archive\Backend\send_receipt.php(70): mysqli->prepare('\r\n        SELEC...')
+#1 {main}
+  thrown in C:\xampp\htdocs\Archive\Backend\send_receipt.php on line 70
+[02-Jun-2025 09:53:36 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'price' in 'field list' in C:\xampp\htdocs\Archive\Backend\send_receipt.php:70
+Stack trace:
+#0 C:\xampp\htdocs\Archive\Backend\send_receipt.php(70): mysqli->prepare('\r\n        SELEC...')
+#1 {main}
+  thrown in C:\xampp\htdocs\Archive\Backend\send_receipt.php on line 70
+[02-Jun-2025 09:54:06 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'price' in 'field list' in C:\xampp\htdocs\Archive\Backend\send_receipt.php:70
+Stack trace:
+#0 C:\xampp\htdocs\Archive\Backend\send_receipt.php(70): mysqli->prepare('\r\n        SELEC...')
+#1 {main}
+  thrown in C:\xampp\htdocs\Archive\Backend\send_receipt.php on line 70
+[02-Jun-2025 09:59:13 Europe/Berlin] PHPMailer not found in C:\xampp\htdocs\Archive\Backend\PHPMailer\src
+[02-Jun-2025 09:59:53 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'price' in 'field list' in C:\xampp\htdocs\Archive\Backend\send_receipt.php:70
+Stack trace:
+#0 C:\xampp\htdocs\Archive\Backend\send_receipt.php(70): mysqli->prepare('\r\n        SELEC...')
+#1 {main}
+  thrown in C:\xampp\htdocs\Archive\Backend\send_receipt.php on line 70
+[02-Jun-2025 10:06:08 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'price' in 'field list' in C:\xampp\htdocs\Archive\Backend\send_receipt.php:71
+Stack trace:
+#0 C:\xampp\htdocs\Archive\Backend\send_receipt.php(71): mysqli->prepare('\r\n        SELEC...')
+#1 {main}
+  thrown in C:\xampp\htdocs\Archive\Backend\send_receipt.php on line 71

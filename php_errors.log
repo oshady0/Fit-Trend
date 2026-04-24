@@ -1,0 +1,49 @@
+
+$conn = null;
+?>[02-Jun-2025 07:00:19 Europe/Berlin] PHP Deprecated:  Constant FILTER_SANITIZE_STRING is deprecated in C:\xampp\htdocs\Archive\Backend\register.php on line 45
+[02-Jun-2025 07:00:19 Europe/Berlin] Registration failed: Missing or invalid fields
+[02-Jun-2025 07:00:29 Europe/Berlin] PHP Deprecated:  Constant FILTER_SANITIZE_STRING is deprecated in C:\xampp\htdocs\Archive\Backend\register.php on line 45
+[02-Jun-2025 07:02:08 Europe/Berlin] PHP Deprecated:  Constant FILTER_SANITIZE_STRING is deprecated in C:\xampp\htdocs\Archive\Backend\register.php on line 45
+[02-Jun-2025 07:31:56 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'id' in 'field list' in C:\xampp\htdocs\Archive\Backend\update_cart_quantity.php:37
+Stack trace:
+#0 C:\xampp\htdocs\Archive\Backend\update_cart_quantity.php(37): mysqli->prepare('SELECT id FROM ...')
+#1 {main}
+  thrown in C:\xampp\htdocs\Archive\Backend\update_cart_quantity.php on line 37
+[02-Jun-2025 07:32:03 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'id' in 'field list' in C:\xampp\htdocs\Archive\Backend\update_cart_quantity.php:37
+Stack trace:
+#0 C:\xampp\htdocs\Archive\Backend\update_cart_quantity.php(37): mysqli->prepare('SELECT id FROM ...')
+#1 {main}
+  thrown in C:\xampp\htdocs\Archive\Backend\update_cart_quantity.php on line 37
+[02-Jun-2025 07:34:35 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'id' in 'field list' in C:\xampp\htdocs\Archive\Backend\update_cart_quantity.php:37
+Stack trace:
+#0 C:\xampp\htdocs\Archive\Backend\update_cart_quantity.php(37): mysqli->prepare('SELECT id FROM ...')
+#1 {main}
+  thrown in C:\xampp\htdocs\Archive\Backend\update_cart_quantity.php on line 37
+[02-Jun-2025 08:31:36 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'id' in 'field list' in C:\xampp\htdocs\Archive\Backend\update_cart_quantity.php:37
+Stack trace:
+#0 C:\xampp\htdocs\Archive\Backend\update_cart_quantity.php(37): mysqli->prepare('SELECT id FROM ...')
+#1 {main}
+  thrown in C:\xampp\htdocs\Archive\Backend\update_cart_quantity.php on line 37
+[02-Jun-2025 08:34:50 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'id' in 'field list' in C:\xampp\htdocs\Archive\Backend\update_cart_quantity.php:37
+Stack trace:
+#0 C:\xampp\htdocs\Archive\Backend\update_cart_quantity.php(37): mysqli->prepare('SELECT id FROM ...')
+#1 {main}
+  thrown in C:\xampp\htdocs\Archive\Backend\update_cart_quantity.php on line 37
+[02-Jun-2025 08:53:13 Europe/Berlin] Get cart items error: Unknown column 'p.id' in 'on clause'
+[02-Jun-2025 08:53:14 Europe/Berlin] Get cart items error: Unknown column 'p.id' in 'on clause'
+[02-Jun-2025 08:53:14 Europe/Berlin] Get cart items error: Unknown column 'p.id' in 'on clause'
+[02-Jun-2025 08:53:14 Europe/Berlin] Get cart items error: Unknown column 'p.id' in 'on clause'
+[02-Jun-2025 08:53:47 Europe/Berlin] Checkout error: Unknown column 'p.id' in 'on clause'
+[02-Jun-2025 08:53:55 Europe/Berlin] Checkout error: Unknown column 'p.id' in 'on clause'
+[02-Jun-2025 08:55:59 Europe/Berlin] Checkout error: Invalid product data for product_id: 22
+[02-Jun-2025 09:15:18 Europe/Berlin] PHP Deprecated:  Constant FILTER_SANITIZE_STRING is deprecated in C:\xampp\htdocs\Archive\Backend\register.php on line 45
+[02-Jun-2025 09:16:00 Europe/Berlin] PHP Warning:  require(PHPMailer/src/PHPMailer.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\Archive\Backend\send_receipt.php on line 9
+[02-Jun-2025 09:16:00 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'PHPMailer/src/PHPMailer.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\Archive\Backend\send_receipt.php:9
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\Archive\Backend\send_receipt.php on line 9
+[02-Jun-2025 09:44:17 Europe/Berlin] PHPMailer files missing in C:\xampp\htdocs\Archive\Backend\PHPMailer\src\
+[03-Jun-2025 07:13:05 Europe/Berlin] MySQLi Exception: No connection could be made because the target machine actively refused it
+[03-Jun-2025 07:13:06 Europe/Berlin] MySQLi Exception: No connection could be made because the target machine actively refused it
+[03-Jun-2025 07:13:07 Europe/Berlin] MySQLi Exception: No connection could be made because the target machine actively refused it
+[03-Jun-2025 07:13:08 Europe/Berlin] MySQLi Exception: No connection could be made because the target machine actively refused it
