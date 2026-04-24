@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Trend - Your Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lora:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Lora', serif;
+        }
+
+        body {
+            background-color: #EEEEEE;
+            color: #1D1616;
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #1D1616;
+            color: #EEEEEE;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: #1D1616;
+        }
+
+        .logo img {
+            width: 100px;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            gap: 90px;
+        }
+
+        .menu li a {
+            color: #EEEEEE;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            transition: color 0.3s ease;
+        }
+
+        .menu li a:hover {
+            color: #D84040;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: #EEEEEE;
+            border-radius: 25px;
+            padding: 6px 20px;
+        }
+
+        .search-bar input {
+            border: none;
+            background: none;
+            outline: none;
+            color: #1D1616;
+            font-size: 15px;
+            width: 200px;
+            transition: width 0.3s ease;
+        }
+
+        .search-bar input::placeholder {
+            color: #1D1616;
+        }
+
+        .search-bar input:focus {
+            width: 220px;
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            color: #1D1616;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .search-bar button:hover {
+            color: #8E1616;
+        }
+
+        .icons {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .icons a {
+            color: #EEEEEE;
+            font-size: 24px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .icons a:hover {
+            color: #D84040;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: 25px;
+            right: 10px;
+            background: #D84040;
+            color: #EEEEEE;
+            border-radius: 50%;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.8rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Cart Section */
+        .cart {
+            padding: 50px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        h2 {
+            font-size: 36px;
+            font-family: 'Poppins', sans-serif;
+            color: #1D1616;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cart-items {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .cart-item {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cart-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: #D84040;
+            transition: width 0.3s ease;
+        }
+
+        .cart-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .cart-item:hover::before {
+            width: 10px;
+        }
+
+        .cart-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid #D84040;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-details h4 {
+            font-size: 20px;
+            font-family: 'Poppins', sans-serif;
+            color: #1D1616;
+            margin-bottom: 8px;
+        }
+
+        .cart-item-details p {
+            font-size: 16px;
+            color: #8E1616;
+            margin: 5px 0;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #1D1616;
+            border-radius: 25px;
+            padding: 5px 10px;
+        }
+
+        .quantity-btn {
+            background: none;
+            border: none;
+            color: #EEEEEE;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 5px 10px;
+            transition: color 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            color: #D84040;
+        }
+
+        .quantity-btn:disabled {
+            color: #8E1616;
+            cursor: not-allowed;
+        }
+
+        .quantity {
+            width: 50px;
+            text-align: center;
+            background: none;
+            border: none;
+            color: #EEEEEE;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .remove-btn {
+            background: linear-gradient(90deg, #D84040, #8E1616);
+            color: #EEEEEE;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(90deg, #8E1616, #D84040);
+        }
+
+        /* Cart Summary */
+        .cart-summary {
+            flex: 1;
+            min-width: 250px;
+            background: #1D1616;
+            border-radius: 10px;
+            padding: 20px;
+            color: #EEEEEE;
+            position: sticky;
+            top: 100px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-summary h3 {
+            font-size: 24px;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 20px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .summary-item span:first-child {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .summary-item span:last-child {
+            font-family: 'Lora', serif;
+        }
+
+        .cart-summary hr {
+            border: none;
+            border-top: 1px solid #EEEEEE;
+            margin: 15px 0;
+        }
+
+        .total {
+            font-size: 18px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #D84040, #8E1616);
+            color: #EEEEEE;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            transition: background 0.3s ease, transform 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .checkout-btn:hover {
+            background: linear-gradient(90deg, #8E1616, #D84040);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #1D1616;
+            color: #EEEEEE;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            flex: 1 1 200px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #EEEEEE;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #EEEEEE;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #D84040;
+        }
+
+        .legal-info {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .legal-info a {
+            color: #EEEEEE;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .legal-info a:hover {
+            color: #D84040;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #EEEEEE;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .cart-summary {
+                position: static;
+            }
+
+            .navbar {
+                flex-direction: column;
+                padding: 10px;
+            }
+
+            .menu {
+                gap: 15px;
+                margin: 10px 0;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .search-bar {
+                margin: 10px 0;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .search-bar input {
+                width: 100%;
+            }
+
+            .icons {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .cart-item img {
+                width: 80px;
+                height: 80px;
+            }
+
+            .quantity-controls {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="../images/logo.jpeg" alt="Fit Trend Logo">
+            </div>
+            <ul class="menu">
+                <li><a href="../index.html">HOME</a></li>
+                <li><a href="men.html">MEN</a></li>
+                <li><a href="women.html">WOMEN</a></li>
+                <li><a href="offers.html">OFFERS</a></li>
+            </ul>
+
+            <div class="icons">
+                <a href="profile.html"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="relative">
+                    <i class="fas fa-cart-shopping"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Cart Section -->
+    <section class="cart">
+        <div class="container">
+            <div class="cart-items">
+                <h2>Your Cart</h2>
+                <div id="cart-items"></div>
+            </div>
+            <div class="cart-summary">
+                <h3>Cart Summary</h3>
+                <div class="summary-item">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <div class="summary-item">
+                    <span>Shipping</span>
+                    <span>Free</span>
+                </div>
+                <hr>
+                <div class="summary-item">
+                    <span class="total">Total</span>
+                    <span class="total" id="cart-total">$0.00</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Fit Trend</h3>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Email Signup</a></li>
+                    <li><a href="#">Track Your Order</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Menu</h3>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Delivery</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>My Account</h3>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="login.html">Register</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="legal-info">
+            <a href="#">Contact Information</a> |
+            <a href="#">Refund Policy</a> |
+            <a href="#">Shipping Policy</a> |
+            <a href="#">Terms of Service</a>
+        </div>
+        <div class="copyright">
+            <p>© 2025 Fit Trend | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fetch current user ID
+        async function fetchUserId() {
+            const response = await fetch('../Backend/get_user_id.php');
+            const text = await response.text();
+            console.log('fetchUserId raw response:', text);
+            const data = JSON.parse(text);
+            console.log('fetchUserId parsed response:', data);
+            if (data.status === 'success' && data.user_id) {
+                console.log('User ID:', data.user_id);
+                return data.user_id;
+            } else {
+                console.error('User not logged in:', data.message);
+                alert('Please log in to view your cart.');
+                window.location.href = 'login.html';
+                return null;
+            }
+        }
+
+        // Fetch cart items
+        async function fetchCartItems() {
+            try {
+                const response = await fetch('../Backend/get_cart_items.php');
+                const text = await response.text();
+                console.log('fetchCartItems raw response:', text);
+                const data = JSON.parse(text);
+                console.log('fetchCartItems parsed response:', data);
+                if (data.status === 'success') {
+                    renderCartItems(data.data);
+                    updateCartTotal(data.data);
+                    updateCartCount(data.data);
+                } else {
+                    console.error('Error fetching cart items:', data.message);
+                    const cartContainer = document.getElementById('cart-items');
+                    if (cartContainer) {
+                        cartContainer.innerHTML = '<p>No items in cart.</p>';
+                    }
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                const cartContainer = document.getElementById('cart-items');
+                if (cartContainer) {
+                    cartContainer.innerHTML = '<p>Error loading cart.</p>';
+                }
+            }
+        }
+
+        // Render cart items
+        function renderCartItems(items) {
+            const cartContainer = document.getElementById('cart-items');
+            const checkoutBtn = document.querySelector('.checkout-btn');
+            if (!cartContainer || !checkoutBtn) {
+                console.error('Cart container or checkout button not found');
+                return;
+            }
+            cartContainer.innerHTML = '';
+
+            if (items.length === 0) {
+                cartContainer.innerHTML = '<p>No items in cart.</p>';
+                checkoutBtn.disabled = true;
+                checkoutBtn.style.opacity = '0.5';
+                checkoutBtn.style.cursor = 'not-allowed';
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            checkoutBtn.style.opacity = '1';
+            checkoutBtn.style.cursor = 'pointer';
+
+            items.forEach(item => {
+                const price = parseFloat(item.price);
+                if (isNaN(price)) {
+                    console.error(`Invalid price for item ${item.name}: ${item.price}`);
+                    return;
+                }
+
+                const cartItem = document.createElement('div');
+                cartItem.classList.add('cart-item');
+                cartItem.innerHTML = `
+            <img src="${item.image}" alt="${item.name}">
+            <div class="cart-item-details">
+                <h4>${item.name}</h4>
+                <p>Price: $${price.toFixed(2)}</p>
+                <div class="quantity-controls">
+                    <button class="quantity-btn" onclick="updateQuantity(${item.cart_id}, ${item.quantity - 1})">-</button>
+                    <input type="number" class="quantity" value="${item.quantity}" min="1" onchange="updateQuantity(${item.cart_id}, this.value)">
+                    <button class="quantity-btn" onclick="updateQuantity(${item.cart_id}, ${item.quantity + 1})">+</button>
+                </div>
+                <p>Total: $${(price * item.quantity).toFixed(2)}</p>
+            </div>
+            <button class="remove-btn" onclick="removeFromCart(${item.cart_id})">Remove</button>
+        `;
+                cartContainer.appendChild(cartItem);
+            });
+        }
+
+        // Update cart total
+        function updateCartTotal(items) {
+            const cartSubtotal = document.getElementById('cart-subtotal');
+            const cartTotal = document.getElementById('cart-total');
+            if (!cartSubtotal || !cartTotal) return;
+
+            const total = items.reduce((sum, item) => {
+                const price = parseFloat(item.price);
+                return sum + (price * item.quantity);
+            }, 0);
+            cartSubtotal.textContent = `$${total.toFixed(2)}`;
+            cartTotal.textContent = `$${total.toFixed(2)}`;
+        }
+
+        // Update cart count
+        function updateCartCount(items) {
+            const cartCount = document.getElementById('cart-count');
+            if (!cartCount) return;
+            const totalItems = items.reduce((sum, item) => sum + parseInt(item.quantity), 0);
+            cartCount.textContent = totalItems;
+        }
+
+        async function updateQuantity(cartId, newQuantity) {
+            console.log('Updating cart_id:', cartId, 'to quantity:', newQuantity);
+            if (newQuantity < 1) {
+                alert('Quantity cannot be less than 1.');
+                return;
+            }
+            try {
+                const response = await fetch('../Backend/update_cart_quantity.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ cart_id: cartId, quantity: parseInt(newQuantity) })
+                });
+                const text = await response.text();
+                console.log('updateQuantity raw response:', text);
+                if (!text) {
+                    console.error('Empty response from server');
+                    alert('Error: Server returned an empty response');
+                    return;
+                }
+                const data = JSON.parse(text);
+                console.log('updateQuantity parsed response:', data);
+                if (data.status === 'success') {
+                    fetchCartItems(); // Refresh cart
+                } else {
+                    console.error('Error updating quantity:', data.message);
+                    alert('Failed to update quantity: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                alert('Error updating quantity: ' + error.message);
+            }
+        }
+
+        // Remove from cart
+        async function removeFromCart(cartId) {
+            try {
+                const response = await fetch('../Backend/remove_from_cart.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ cart_id: cartId })
+                });
+                const text = await response.text();
+                console.log('removeFromCart raw response:', text);
+                const data = JSON.parse(text);
+                console.log('removeFromCart parsed response:', data);
+                if (data.status === 'success') {
+                    alert('Item removed from cart!');
+                    fetchCartItems(); // Refresh cart
+                } else {
+                    console.error('Error removing from cart:', data.message);
+                    alert('Failed to remove item: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                alert('Error removing item: ' + error.message);
+            }
+        }
+        async function checkLoginStatus(event) {
+            // Skip check for clicks on login/register links or their parent elements
+            const target = event.target.closest('a');
+            if (target && (target.href.includes('register.html'))) {
+                return;
+            }
+
+            const userId = await fetchUserId();
+            if (!userId) {
+                window.location.href = 'register.html';
+            }
+        }
+        
+        // Checkout
+        async function checkout() {
+            try {
+                const response = await fetch('../Backend/process_checkout.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                console.log('Checkout HTTP status:', response.status);
+                const text = await response.text();
+                console.log('checkout raw response:', text);
+                if (!text) {
+                    console.error('Empty response from server');
+                    alert('Error: Server returned an empty response');
+                    return;
+                }
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch (parseError) {
+                    console.error('JSON parse error:', parseError);
+                    console.error('Raw response causing parse error:', text);
+                    alert('Error: Invalid server response. Check console for details.');
+                    return;
+                }
+                console.log('checkout parsed response:', data);
+                if (data.status === 'success') {
+                    alert(`Checkout successful! Order ID: ${data.order_id}`);
+                    window.location.href = `order_confirmation.html?order_id=${data.order_id}`;
+                } else {
+                    console.error('Checkout failed:', data.message);
+                    alert('Checkout failed: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Checkout error:', error);
+                alert('Error during checkout: ' + error.message);
+            }
+        }
+
+        // Load cart items on page load
+        document.addEventListener('DOMContentLoaded', async () => {
+            const userId = await fetchUserId();
+            if (userId) {
+                fetchCartItems();
+            }
+        });
+        // Search products
+        async function searchProducts() {
+            const searchInput = document.getElementById('search-input').value.trim();
+            const productList = document.getElementById('product-list');
+
+            if (searchInput === '') {
+                // If search input is empty, reload all products
+                fetchProducts();
+                return;
+            }
+
+            try {
+                const response = await fetch(`Backend/search_products.php?query=${encodeURIComponent(searchInput)}`);
+                const data = await response.json();
+                if (data.status === 'success') {
+                    if (data.data.length === 0) {
+                        productList.innerHTML = '<p>No products found.</p>';
+                    } else {
+                        renderProducts(data.data);
+                    }
+                } else {
+                    console.error('Error searching products:', data.message);
+                    productList.innerHTML = '<p>Error searching products.</p>';
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                productList.innerHTML = '<p>Error searching products.</p>';
+            }
+        }
+    </script>
+</body>
+
+</html>

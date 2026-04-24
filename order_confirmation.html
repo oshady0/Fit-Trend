@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Trend - Order Confirmation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lora:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Lora', serif;
+        }
+
+        body {
+            background-color: #EEEEEE;
+            color: #1D1616;
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        header {
+            background-color: #1D1616;
+            color: #EEEEEE;
+            padding: 10px;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+        }
+
+        .logo img {
+            width: 100px;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            gap: 90px;
+        }
+
+        .menu li a {
+            color: #EEEEEE;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 500;
+            font-family: 'Poppins', sans-serif;
+            transition: color 0.3s ease;
+        }
+
+        .menu li a:hover {
+            color: #D84040;
+        }
+
+        .icons {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .icons a {
+            color: #EEEEEE;
+            font-size: 24px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .icons a:hover {
+            color: #D84040;
+        }
+
+        .confirmation {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        .confirmation h2 {
+            font-size: 36px;
+            font-family: 'Poppins', sans-serif;
+            color: #1D1616;
+            margin-bottom: 20px;
+        }
+
+        .confirmation p {
+            font-size: 18px;
+            color: #1D1616;
+            margin-bottom: 20px;
+        }
+
+        .confirmation .order-id {
+            font-size: 20px;
+            color: #D84040;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .email-form {
+            margin: 20px 0;
+        }
+
+        .email-form label {
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            color: #1D1616;
+            margin-right: 10px;
+        }
+
+        .email-form input {
+            padding: 8px;
+            font-size: 16px;
+            border: 1px solid #1D1616;
+            border-radius: 5px;
+            width: 250px;
+        }
+
+        .email-form button {
+            padding: 8px 20px;
+            background: linear-gradient(90deg, #D84040, #8E1616);
+            color: #EEEEEE;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            margin-left: 10px;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .email-form button:hover {
+            background: linear-gradient(90deg, #8E1616, #D84040);
+            transform: translateY(-2px);
+        }
+
+        .continue-btn {
+            padding: 12px 30px;
+            background: linear-gradient(90deg, #D84040, #8E1616);
+            color: #EEEEEE;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        .continue-btn:hover {
+            background: linear-gradient(90deg, #8E1616, #D84040);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #1D1616;
+            color: #EEEEEE;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            flex: 1 1 200px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #EEEEEE;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #EEEEEE;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #D84040;
+        }
+
+        .legal-info {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .legal-info a {
+            color: #EEEEEE;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .legal-info a:hover {
+            color: #D84040;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #EEEEEE;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 10px;
+            }
+
+            .menu {
+                gap: 15px;
+                margin: 10px 0;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .icons {
+                gap: 20px;
+            }
+
+            .email-form input {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .email-form button {
+                width: 100%;
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="../images/logo.jpeg" alt="Fit Trend Logo">
+            </div>
+            <ul class="menu">
+                <li><a href="../index.html">HOME</a></li>
+                <li><a href="men.html">MEN</a></li>
+                <li><a href="women.html">WOMEN</a></li>
+                <li><a href="offers.html">OFFERS</a></li>
+            </ul>
+            <div class="icons">
+                <a href="profile.html"><i class="fas fa-user"></i></a>
+                <a href="cart.html"><i class="fas fa-cart-shopping"></i></a>
+            </div>
+        </nav>
+    </header>
+<br><br><br>
+    <section class="confirmation">
+        <h2>Order Confirmed!</h2>
+        <p>Thank you for your purchase. Your order has been successfully placed.</p>
+        <p class="order-id">Order ID: <span id="order-id"></span></p>
+        <div class="email-form">
+            <label for="email">Send receipt to:</label>
+            <input type="email" id="email" placeholder="Enter your Gmail address" required>
+            <button id="send-receipt-btn">Send Receipt</button>
+        </div>
+        <button class="continue-btn" onclick="window.location.href='../index.html'">Continue Shopping</button>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>Fit Trend</h3>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Email Signup</a></li>
+                    <li><a href="#">Track Your Order</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Menu</h3>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="offers.html">Offers</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Delivery</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>My Account</h3>
+                <ul>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="login.html">Register</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="legal-info">
+            <a href="#">Contact Information</a> |
+            <a href="#">Refund Policy</a> |
+            <a href="#">Shipping Policy</a> |
+            <a href="#">Terms of Service</a>
+        </div>
+        <div class="copyright">
+            <p>© 2025 Fit Trend | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('order_id');
+            if (orderId) {
+                document.getElementById('order-id').textContent = orderId;
+            } else {
+                alert('No order ID found.');
+                window.location.href = '../index.html';
+            }
+
+            // Attach event listener to the Send Receipt button
+            const sendReceiptBtn = document.getElementById('send-receipt-btn');
+            sendReceiptBtn.addEventListener('click', sendReceipt);
+        });
+
+        async function sendReceipt() {
+            const emailInput = document.getElementById('email').value.trim();
+            const orderId = document.getElementById('order-id').textContent;
+
+            // Validate email
+            if (!emailInput) {
+                alert('Please enter an email address.');
+                return;
+            }
+            if (!emailInput.match(/@gmail\.com$/)) {
+                alert('Please enter a valid Gmail address.');
+                return;
+            }
+
+            try {
+                const response = await fetch('../Backend/send_receipt.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ order_id: orderId, email: emailInput })
+                });
+                const text = await response.text();
+                if (!response.ok) {
+                    console.error('Server response:', text);
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                const data = JSON.parse(text);
+                console.log(data);
+                alert(data.message);
+            } catch (error) {
+                console.error('Fetch error:', error);
+                alert('Failed to send receipt: ' + error.message);
+            }
+        }
+    </script>
+</body>
+
+</html>

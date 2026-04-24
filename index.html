@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit Trend</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="styles/new.css">
+    <style>
+        .search-bar {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .search-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            margin-top: 8px;
+            padding: 10px 0;
+        }
+        .search-dropdown.show {
+            display: block;
+        }
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s ease, transform 0.1s ease;
+            cursor: pointer;
+        }
+        .search-result-item:hover {
+            background: #f5f7fa;
+            transform: translateY(-1px);
+        }
+        .search-result-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-right: 12px;
+            border: 1px solid #eee;
+        }
+        .search-result-item h3 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 500;
+            color: #333;
+            flex: 1;
+            line-height: 1.4;
+            max-width: 200px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .search-result-item .price {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a73e8;
+            margin-right: 12px;
+            min-width: 60px;
+            text-align: right;
+        }
+        .search-result-item .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-right: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .search-result-item .quantity-btn {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: #f1f3f5;
+            color: #333;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .search-result-item .quantity-btn:hover {
+            background: #e0e0e0;
+        }
+        .search-result-item .quantity-input {
+            width: 40px;
+            height: 28px;
+            text-align: center;
+            border: none;
+            font-size: 14px;
+            background: #fff;
+            color: #333;
+        }
+        .search-result-item .quantity-input:focus {
+            outline: none;
+        }
+        .search-result-item .add-to-cart {
+            background: #1a73e8;
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .search-result-item .add-to-cart:hover {
+            background: #1557b0;
+        }
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .search-dropdown {
+                width: 100%;
+                max-width: 100%;
+            }
+            .search-result-item h3 {
+                max-width: 150px;
+                font-size: 14px;
+            }
+            .search-result-item .price {
+                font-size: 13px;
+            }
+            .search-result-item img {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <!-- Logo -->
+            <div class="logo">
+                <img src="images/logo.jpeg" alt="Logo">
+            </div>
+
+            <!-- Menu Items -->
+            <ul class="menu">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="subpages/men.html">MEN</a></li>
+                <li><a href="subpages/women.html">WOMEN</a></li>
+                <li><a href="subpages/offers.html">OFFERS</a></li>
+            </ul>
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search for a product...">
+                <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                <div class="search-dropdown" id="search-dropdown">
+                    <!-- Search results will be dynamically loaded here -->
+                </div>
+            </div>
+
+            <!-- User and Cart Icons -->
+            <div class="icons">
+                <a href="subpages/profile.html"><i class="fa-regular fa-user"></i></a>
+                <a href="subpages/cart.html">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover fashion<br>tailored just for you!</h1>
+            <p>Trendy. Finestyle. Personalized.</p>
+            <a href="subpages/products.html" class="btn">Explore Now ❯</a>
+        </div>
+    </section>
+
+    <!-- Product Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2>Shop by Category</h2>
+            <div class="category-list">
+                <div class="category-item">
+                    <img src="images/Denim overshirts.jpeg" alt="oversizeshirts">
+                    <h3>DENIM SHIRTS</h3>
+                </div>
+                <div class="category-item">
+                    <img src="images/Suits.jpeg" alt="Suits">
+                    <h3>SUITS</h3>
+                </div>
+                <div class="category-item">
+                    <img src="images/T-Shirts.jpeg" alt="T-Shirts">
+                    <h3>T-SHIRTS</h3>
+                </div>
+            </div>
+            <div class="category-list">
+                <div class="category-item">
+                    <img src="images/Jackets.jpeg" alt="Jackets">
+                    <h3>JACKETS</h3>
+                </div>
+                <div class="category-item">
+                    <img src="images/tops.jpeg" alt="Tops">
+                    <h3>TOPS</h3>
+                </div>
+                <div class="category-item">
+                    <img src="images/Dresses.jpeg" alt="Dresses">
+                    <h3>DRESSES</h3>
+                </div>
+            </div>
+
+            <!-- New Arrivals Bar -->
+            <div class="product-category">
+                <div class="category-row">
+                    <span class="category-tag active new-arrivals" data-category="new-arrivals">NEW ARRIVALS</span>
+                    <span class="category-tag offers" data-category="offers">OFFERS</span>
+                </div>
+            </div>
+
+            <!-- Product Section -->
+            <div class="product-list-wrapper">
+                <!-- Left Arrow -->
+                <div class="scroll-arrow left" onclick="moveSlider(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+
+                <!-- Product List -->
+                <div class="product-list" id="product-list">
+                    <!-- Products will be dynamically loaded here -->
+                </div>
+
+                <!-- Right Arrow -->
+                <div class="scroll-arrow right" onclick="moveSlider(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-container">
+            <!-- Email Sign-Up -->
+            <div class="footer-section">
+                <h3>Be the first to know about our products, limited-time offers and more.</h3>
+                <form class="email-signup">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">SIGN UP</button>
+                </form>
+            </div>
+
+            <!-- Menu -->
+            <div class="footer-section">
+                <h3>MENU</h3>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Offers</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div class="footer-section">
+                <h3>SUPPORT</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Delivery</a></li>
+                    <li><a href="#">Make A Return</a></li>
+                    <li><a href="#">Orders</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Submit A Request</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+
+            <!-- My Account -->
+            <div class="footer-section">
+                <h3>MY ACCOUNT</h3>
+                <ul>
+                    <li><a href="subpages/login.html">Login</a></li>
+                    <li><a href="subpages/register.html">Register</a></li>
+                </ul>
+            </div>
+
+            <!-- Additional Links -->
+            <div class="footer-section">
+                <h3>FIT TREND</h3>
+                <ul>
+                    <li><a href="#">BLOG</a></li>
+                    <li><a href="#">EMAIL SIGN UP</a></li>
+                    <li><a href="#">TRACK YOUR ORDER</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Legal Information -->
+        <div class="legal-info">
+            <a href="#">Contact Information</a> |
+            <a href="#">Refund Policy</a> |
+            <a href="#">Shipping Policy</a> |
+            <a href="#">Terms of Service</a>
+        </div>
+
+        <!-- Copyright -->
+        <div class="copyright">
+            <p>© 2025 | Fit Trend | All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fetch current user ID
+        async function fetchUserId() {
+            try {
+                const response = await fetch('Backend/get_user_id.php');
+                const data = await response.json();
+                if (data.status === 'success' && data.user_id) {
+                    return data.user_id;
+                } else {
+                    console.error('User not logged in:', data.message);
+                    return null;
+                }
+            } catch (error) {
+                console.error('Error fetching user ID:', error);
+                return null;
+            }
+        }
+
+        // Check login status and redirect if not logged in
+        async function checkLoginStatus(event) {
+            // Skip check for clicks on login/register links or their parent elements
+            const target = event.target.closest('a');
+            if (target && (target.href.includes('subpages/register.html') || target.href.includes('subpages/register.html'))) {
+                return;
+            }
+
+            const userId = await fetchUserId();
+            if (!userId) {
+                window.location.href = 'subpages/register.html';
+            }
+        }
+
+        // Fetch products from the database
+        async function fetchProducts() {
+            try {
+                const response = await fetch('Backend/get_products.php');
+                const data = await response.json();
+                if (data.status === 'success') {
+                    renderProducts(data.data);
+                } else {
+                    console.error('Error fetching products:', data.message);
+                    document.getElementById('product-list').innerHTML = '<p>Error loading products.</p>';
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                document.getElementById('product-list').innerHTML = '<p>Error loading products.</p>';
+            }
+        }
+
+        // Search products for dropdown
+        async function searchProducts() {
+            const searchInput = document.getElementById('search-input').value.trim();
+            const dropdown = document.getElementById('search-dropdown');
+
+            if (searchInput === '') {
+                dropdown.classList.remove('show');
+                dropdown.innerHTML = '';
+                return;
+            }
+
+            try {
+                const response = await fetch(`Backend/search_products.php?query=${encodeURIComponent(searchInput)}`);
+                const data = await response.json();
+                if (data.status === 'success') {
+                    if (data.data.length === 0) {
+                        dropdown.innerHTML = '<div class="search-result-item"><p>No products found.</p></div>';
+                    } else {
+                        dropdown.innerHTML = '';
+                        data.data.forEach(product => {
+                            const resultItem = document.createElement('div');
+                            resultItem.classList.add('search-result-item');
+                            resultItem.innerHTML = `
+                                <img src="${product.image}" alt="${product.name}">
+                                <h3>${product.name}</h3>
+                                <p class="price">$${parseFloat(product.price).toFixed(2)}</p>
+                                <div class="quantity-selector">
+                                    <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                                    <input type="number" class="quantity-input" value="1" min="1" max="10">
+                                    <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+                                </div>
+                                <button class="add-to-cart" onclick="addToCart(${product.product_id}, this)">Add to Cart</button>
+                            `;
+                            dropdown.appendChild(resultItem);
+                        });
+                    }
+                    dropdown.classList.add('show');
+                } else {
+                    console.error('Error searching products:', data.message);
+                    dropdown.innerHTML = '<div class="search-result-item"><p>Error searching products.</p></div>';
+                    dropdown.classList.add('show');
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                dropdown.innerHTML = '<div class="search-result-item"><p>Error searching products.</p></div>';
+                dropdown.classList.add('show');
+            }
+        }
+
+        // Render products in main product list
+        function renderProducts(products) {
+            const productList = document.getElementById('product-list');
+            productList.innerHTML = ''; // Clear existing products
+            products.forEach(product => {
+                const productItem = document.createElement('div');
+                productItem.classList.add('product-item');
+                productItem.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}">
+                    <h3>${product.name}</h3>
+                    <p class="price">$${parseFloat(product.price).toFixed(2)}</p>
+                    <div class="quantity-selector">
+                        <button class="quantity-btn" onclick="decreaseQuantity(this)">-</button>
+                        <input type="number" class="quantity-input" value="1" min="1" max="10">
+                        <button class="quantity-btn" onclick="increaseQuantity(this)">+</button>
+                    </div>
+                    <button class="add-to-cart" onclick="addToCart(${product.product_id}, this)">Add to Cart</button>
+                `;
+                productList.appendChild(productItem);
+            });
+            // Reset slider position
+            currentIndex = 0;
+            productList.style.transform = 'translateX(0)';
+        }
+
+        // Add to cart functionality
+        async function addToCart(productId, button) {
+            const userId = await fetchUserId();
+            if (!userId) {
+                window.location.href = 'subpages/register.html';
+                return;
+            }
+
+            const quantityInput = button.previousElementSibling.querySelector('.quantity-input');
+            const quantity = parseInt(quantityInput.value);
+
+            try {
+                const response = await fetch('Backend/add_to_cart.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        product_id: productId,
+                        quantity: quantity
+                    })
+                });
+                const data = await response.json();
+                if (data.status === 'success') {
+                    alert('Item added to cart successfully!');
+                    updateCartCount(userId);
+                    // Hide dropdown after adding to cart
+                    document.getElementById('search-dropdown').classList.remove('show');
+                    document.getElementById('search-input').value = '';
+                } else {
+                    console.error('Error adding to cart:', data.message);
+                    alert('Failed to add item to cart: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                alert('Error adding to cart: ' + error.message);
+            }
+        }
+
+        // Update cart count in the navbar
+        async function updateCartCount(userId) {
+            if (!userId) return;
+            try {
+                const response = await fetch('Backend/get_cart_count.php');
+                const data = await response.json();
+                if (data.status === 'success') {
+                    document.querySelector('.cart-count').textContent = data.count;
+                } else {
+                    console.error('Error fetching cart count:', data.message);
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+            }
+        }
+
+        // Product Slider
+        let currentIndex = 0;
+
+        function moveSlider(direction) {
+            const productList = document.getElementById('product-list');
+            const productItems = document.querySelectorAll('.product-item');
+            const totalProducts = productItems.length;
+            const visibleProducts = 4; // Number of products visible at a time
+
+            currentIndex += direction;
+
+            // Ensure currentIndex stays within bounds
+            if (currentIndex < 0) {
+                currentIndex = 0;
+            } else if (currentIndex > totalProducts - visibleProducts) {
+                currentIndex = totalProducts - visibleProducts;
+            }
+
+            // Calculate the scroll distance
+            const scrollDistance = -currentIndex * (productItems[0].offsetWidth + 25); // 25px gap
+            productList.style.transform = `translateX(${scrollDistance}px)`;
+        }
+
+        // Quantity Selector
+        function increaseQuantity(button) {
+            const input = button.previousElementSibling;
+            if (input.value < 10) {
+                input.value = parseInt(input.value) + 1;
+            }
+        }
+
+        function decreaseQuantity(button) {
+            const input = button.nextElementSibling;
+            if (input.value > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        // Debounce function to limit API calls
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Load products and cart count when the page loads
+        document.addEventListener('DOMContentLoaded', async () => {
+            const userId = await fetchUserId();
+            fetchProducts();
+            if (userId) updateCartCount(userId);
+
+            // Add global click event listener for login check
+            document.addEventListener('click', checkLoginStatus);
+
+            // Add event listeners for search input
+            const searchInput = document.getElementById('search-input');
+            const dropdown = document.getElementById('search-dropdown');
+
+            // Debounced search to avoid excessive API calls
+            const debouncedSearch = debounce(searchProducts, 300);
+            searchInput.addEventListener('input', debouncedSearch);
+
+            // Hide dropdown when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) {
+                    dropdown.classList.remove('show');
+                }
+            });
+
+            // Trigger search on Enter key
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    searchProducts();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
